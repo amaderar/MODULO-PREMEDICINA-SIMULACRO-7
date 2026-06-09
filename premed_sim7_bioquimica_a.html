@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Simulacro Premedicina — Bioquímica y Biología Molecular (A) — Asesorías Académicas Izamal</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#0033cc;--azul-dark:#002299;--azul-light:#e8eeff;--naranja:#ff4500;--naranja-mid:#ff8c00;--bg:#f0f4ff;--card:#fff;--txt:#1a1a2e;--sub:#5a6080;--rad:14px;--shadow:0 6px 24px rgba(0,51,204,.13);}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 30px;}
+.hero{width:100%;background:linear-gradient(135deg,#0033cc 0%,#0011aa 60%,#001188 100%);padding:24px 20px 18px;display:flex;flex-direction:column;align-items:center;margin-bottom:18px;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.hero-inner{max-width:760px;width:100%;display:flex;align-items:center;gap:16px;}
+.hero-logo{width:76px;height:76px;flex-shrink:0;background:#fff;border-radius:50%;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.hero-title{font-size:1.15rem;font-weight:800;color:#fff;line-height:1.2;}
+.hero-title span{color:#ff8c00}
+.hero-subtitle{font-size:.76rem;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.5;}
+.hero-badge{display:inline-block;background:rgba(255,140,0,.25);border:1px solid rgba(255,140,0,.5);border-radius:20px;padding:3px 12px;font-size:.68rem;color:#ffd080;font-weight:700;margin-top:6px;}
+.hero-stripe{width:100%;height:4px;background:linear-gradient(90deg,#ff4500,#ff8c00,#ff4500);margin-top:16px;border-radius:3px;opacity:.7;}
+.wrap{width:100%;max-width:760px;padding:0 12px;}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:22px 20px;margin-bottom:14px;}
+#screen-home h2{font-size:1.2rem;text-align:center;margin-bottom:6px;color:var(--azul);font-weight:800;}
+.home-sub{text-align:center;color:var(--sub);margin-bottom:18px;font-size:.84rem;line-height:1.6;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.info-card{background:var(--azul-light);border-radius:12px;padding:13px 8px;text-align:center;border:2px solid #c0d0f0;}
+.info-card .val{font-size:1.3rem;font-weight:800;color:var(--azul);}
+.info-card .lbl{font-size:.7rem;color:var(--sub);margin-top:3px;font-weight:600;}
+.btn-primary{width:100%;border:none;border-radius:12px;padding:14px;cursor:pointer;font-size:.97rem;font-weight:800;background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));color:#fff;box-shadow:0 4px 14px rgba(255,69,0,.35);transition:opacity .2s,transform .1s;}
+.btn-primary:hover{opacity:.92;}.btn-primary:active{transform:scale(.98);}
+#screen-exam{padding:0;}
+.exam-header{padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.lectura-pill{font-size:.76rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--azul),var(--azul-dark));padding:5px 13px;border-radius:20px;max-width:65%;line-height:1.3;}
+.timer-box{font-size:1rem;font-weight:800;padding:5px 13px;border-radius:20px;background:var(--azul-light);color:var(--azul);min-width:72px;text-align:center;border:2px solid #c0d0f0;flex-shrink:0;transition:all .3s;}
+.timer-box.warn{background:#fff3e8;color:#cc5500;border-color:#ffb080;}
+.timer-box.danger{background:#fff0f0;color:#cc0000;border-color:#ffb0b0;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.progress-wrap{margin:0 20px 6px;height:6px;background:#e0e8ff;border-radius:3px;overflow:hidden;}
+.progress-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--naranja),var(--naranja-mid));transition:width .35s;}
+.nav-section{padding:8px 20px 12px;border-bottom:2px solid var(--azul-light);}
+.nav-label{font-size:.69rem;color:var(--sub);margin-bottom:6px;font-weight:700;letter-spacing:.3px;}
+.nav-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.nav-sep{width:100%;font-size:.67rem;color:var(--sub);font-weight:700;margin:5px 0 3px;letter-spacing:.3px;}
+.nav-btn{width:30px;height:30px;border-radius:7px;border:2px solid #d0d8f0;background:#fff;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;color:var(--txt);flex-shrink:0;}
+.nav-btn:hover{border-color:var(--azul);background:var(--azul-light);}
+.nav-btn.answered{background:var(--azul);border-color:var(--azul);color:#fff;}
+.nav-btn.wrong-nav{background:var(--naranja);border-color:var(--naranja);color:#fff;}
+.nav-btn.current{border-width:3px;transform:scale(1.1);}
+.exam-body{padding:14px 20px 20px;}
+.lectura-header{font-size:.88rem;font-weight:800;color:var(--azul);margin-bottom:12px;padding:8px 12px;background:var(--azul-light);border-radius:9px;border-left:4px solid var(--azul);}
+.lectura-texto{font-size:.87rem;line-height:1.8;color:var(--txt);margin-bottom:18px;padding:14px 16px;background:#fafbff;border:1px solid #d8e0f0;border-radius:10px;max-height:260px;overflow-y:auto;}
+.lectura-texto p{margin-bottom:10px;}.lectura-texto p:last-child{margin-bottom:0;}
+.q-num{font-size:.72rem;color:var(--sub);margin-bottom:6px;font-weight:700;letter-spacing:.3px;}
+.q-text{font-size:.94rem;line-height:1.7;margin-bottom:14px;font-weight:500;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.opt-btn{border:2px solid #d0d8f0;border-radius:10px;background:#fff;padding:11px 14px;text-align:left;cursor:pointer;font-size:.88rem;line-height:1.5;transition:border-color .18s,background .18s;display:flex;align-items:flex-start;gap:10px;width:100%;}
+.opt-btn:hover:not(:disabled){border-color:var(--azul);background:var(--azul-light);}
+.opt-letter{min-width:26px;height:26px;border-radius:50%;background:#e8eeff;font-weight:800;font-size:.79rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;color:var(--azul);}
+.opt-btn.correct{border-color:#27ae60;background:#eafaf1;}.opt-btn.correct .opt-letter{background:#27ae60;color:#fff;}
+.opt-btn.wrong{border-color:var(--naranja);background:#fff3f0;}.opt-btn.wrong .opt-letter{background:var(--naranja);color:#fff;}
+.opt-btn:disabled{cursor:default;}
+.explanation{display:none;margin-top:11px;background:#f8f9fe;border-left:4px solid #27ae60;padding:9px 13px;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65;color:var(--txt);}
+.explanation.show{display:block;}.explanation.fail{border-left-color:var(--naranja);}
+.exam-footer{padding:0 20px 18px;display:flex;gap:8px;align-items:center;margin-top:12px;}
+.btn-nav{flex:1;padding:10px 5px;border-radius:10px;border:2px solid #d0d8f0;background:#fff;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--txt);transition:all .18s;}
+.btn-nav:hover{border-color:var(--azul);background:var(--azul-light);}.btn-nav:disabled{opacity:.35;cursor:default;}
+.btn-entregar{padding:10px 15px;border-radius:10px;border:none;font-size:.85rem;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));white-space:nowrap;box-shadow:0 3px 10px rgba(255,69,0,.3);}
+#screen-timeout{text-align:center;}
+#screen-timeout h2{font-size:1.2rem;margin-bottom:10px;color:var(--naranja);}
+#screen-timeout p{color:var(--sub);margin-bottom:20px;line-height:1.6;}
+#screen-results h2{text-align:center;font-size:1.2rem;margin-bottom:14px;color:var(--azul);font-weight:800;}
+.result-summary{background:linear-gradient(135deg,var(--azul),var(--azul-dark));border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,51,204,.25);}
+.result-score{font-size:2.5rem;font-weight:800;color:#fff;}
+.result-label{font-size:.82rem;color:rgba(255,255,255,.8);margin-top:3px;}
+.lect-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.lect-card{border-radius:12px;padding:13px;border:2px solid #c0d0f0;background:var(--azul-light);}
+.lect-card-title{font-size:.68rem;font-weight:800;color:var(--azul);text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;}
+.lect-card-score{font-size:1.5rem;font-weight:800;color:var(--azul);}
+.lect-card-pct{font-size:.75rem;color:var(--sub);margin-top:2px;}
+.result-bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px;}
+.rbar-card{border-radius:11px;padding:11px 7px;text-align:center;color:#fff;}
+.rbar-val{font-size:1.2rem;font-weight:800;}.rbar-lbl{font-size:.67rem;opacity:.85;margin-top:2px;}
+.cne-block{background:#fff;border:2px solid #c0d0f0;border-radius:12px;padding:15px 17px;margin-bottom:14px;}
+.cne-title{font-size:.73rem;font-weight:800;color:var(--azul);letter-spacing:.4px;margin-bottom:9px;text-transform:uppercase;}
+.cne-score-row{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;}
+.cne-score{font-size:2.4rem;font-weight:800;line-height:1;}
+.cne-max{font-size:.8rem;color:var(--sub);font-weight:600;}
+.cne-label{font-size:.8rem;font-weight:700;margin-bottom:11px;}
+.cne-scale-labels{display:flex;justify-content:space-between;font-size:.62rem;color:var(--sub);margin-bottom:3px;}
+.cne-track{height:10px;background:#e8eeff;border-radius:5px;overflow:hidden;}
+.cne-fill{height:100%;border-radius:5px;transition:width .9s ease;}
+.cne-ticks{display:flex;justify-content:space-between;margin-top:2px;}.cne-tick{font-size:.58rem;color:#aab4d4;}
+.cne-note{font-size:.67rem;color:var(--sub);margin-top:8px;line-height:1.5;border-top:1px solid #e8eeff;padding-top:6px;}
+.review-section h3{font-size:.86rem;margin-bottom:9px;font-weight:800;color:var(--azul);}
+.rev-lect-hdr{font-size:.78rem;font-weight:800;margin:12px 0 7px;padding:5px 11px;border-radius:7px;background:var(--azul-light);color:var(--azul);}
+.rev-item{border:1px solid #d8e4f8;border-radius:9px;padding:11px 13px;margin-bottom:7px;}
+.rev-header{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.rev-badge{font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+.rev-badge.ok{background:#d5f5e3;color:#1e8449;}.rev-badge.fail{background:#fce4e4;color:#c0392b;}.rev-badge.skip{background:#f0f0f0;color:#888;}
+.rev-num{font-size:.68rem;color:#aaa;}.rev-q{font-size:.83rem;line-height:1.5;margin-bottom:4px;}
+.rev-ans{font-size:.77rem;color:var(--sub);}.rev-ans.ok-ans{color:#1e8449;font-weight:600;}
+.rev-exp{font-size:.77rem;color:var(--txt);margin-top:4px;border-top:1px solid #eef0f8;padding-top:4px;line-height:1.5;}
+.btn-retry{background:linear-gradient(135deg,var(--azul),var(--azul-dark));color:#fff;border:none;border-radius:12px;width:100%;padding:12px;font-size:.93rem;font-weight:800;cursor:pointer;margin-top:10px;}.btn-retry:hover{opacity:.88;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,20,80,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:14px;padding:22px 18px;max-width:330px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2);}
+.modal h3{font-size:.97rem;margin-bottom:7px;color:var(--azul);font-weight:800;}
+.modal p{font-size:.83rem;color:var(--sub);margin-bottom:16px;line-height:1.6;}
+.modal-btns{display:flex;gap:8px;}.modal-btns button{flex:1;padding:10px;border-radius:9px;border:none;font-size:.86rem;font-weight:700;cursor:pointer;}
+.btn-cancel{background:#eef0f8;color:var(--txt);}.btn-confirm{background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));color:#fff;}
+@media(max-width:560px){body{padding:0 0 20px;}.wrap{padding:0 8px;}.card{padding:16px 12px;}.exam-header,.exam-body,.exam-footer,.nav-section,.progress-wrap{padding-left:13px;padding-right:13px;}.nav-btn{width:27px;height:27px;font-size:.74rem;}.result-score{font-size:2rem;}.cne-score{font-size:1.9rem;}.lect-results{grid-template-columns:1fr;}.info-grid{grid-template-columns:1fr 1fr;}}
+
+.habilidades-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.hab-tag{background:var(--azul-light);border:1px solid #c0d0f0;border-radius:8px;
+  padding:9px 10px;font-size:.76rem;color:var(--azul);font-weight:600;
+  display:flex;align-items:center;gap:7px;}
+.q-text{white-space:pre-line;font-size:.93rem;line-height:1.8;margin-bottom:14px;font-weight:500;}
+.tip-box{background:#f0f7ff;border:1px solid #c0d8f0;border-radius:10px;
+  padding:11px 14px;margin-bottom:16px;font-size:.8rem;color:#2c5282;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo"><img src="logo.png" alt="Logo" style="width:60px;height:60px;object-fit:contain"></div>
+    <div>
+      <div class="hero-title">Asesorías Académicas <span>Izamal</span></div>
+      <div class="hero-subtitle">Simulacro EXANI-II · Premedicina · Subárea 4: Bioquímica</div>
+      <span class="hero-badge">🩺 Subárea 4: Bioquímica</span>
+    </div>
+  </div>
+  <div class="hero-stripe"></div>
+</div>
+<div class="wrap">
+<div class="card" id="screen-home">
+  <h2>Simulacro 7 — Bioquímica y Biología Molecular (A)</h2>
+  <p class="home-sub">Repaso general · Módulo Premedicina EXANI-II<br>Reactivos basados en ediciones pasadas del examen.</p>
+  <div class="habilidades-grid"><div class="hab-tag"><span>🧱</span> Membrana celular: estructura y transporte (5)</div><div class="hab-tag"><span>🍎</span> Carbohidratos, lípidos y proteínas (5)</div><div class="hab-tag"><span>💊</span> Vitaminas: funciones y deficiencias (5)</div><div class="hab-tag"><span>🏥</span> Farmacología: grupos y mecanismos (5)</div><div class="hab-tag"><span>⚗️</span> Gradientes y tipos de solución (4)</div></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="val">24</div><div class="lbl">Preguntas</div></div>
+    <div class="info-card"><div class="val">40 min</div><div class="lbl">Tiempo</div></div>
+    <div class="info-card"><div class="val">V7</div><div class="lbl">Versión</div></div>
+  </div>
+  <div class="tip-box">💡 <strong>Tip EXANI-II:</strong> En premedicina predominan reactivos de comprensión conceptual. Lee el enunciado completo antes de elegir. Elimina opciones claramente incorrectas. Confía en tu primer instinto si el tema lo dominas.</div>
+  <button class="btn-primary" onclick="startExam()">▶ Comenzar simulacro</button>
+</div>
+<div class="card" id="screen-exam" style="display:none;padding:0">
+  <div class="exam-header">
+    <div class="lectura-pill">🩺 Subárea 4: Bioquímica</div>
+    <div class="timer-box" id="timer-box">40:00</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+  <div class="nav-section">
+    <div class="nav-label">Azul: correcta · Naranja: incorrecta · Gris: pendiente</div>
+    <div class="nav-grid" id="nav-grid"></div>
+  </div>
+  <div class="exam-body">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="explanation" id="explanation"></div>
+  </div>
+  <div class="exam-footer">
+    <button class="btn-nav" id="btn-prev" onclick="goTo(STATE.qIdx-1)">← Anterior</button>
+    <button class="btn-nav" id="btn-next-nav" onclick="goTo(STATE.qIdx+1)">Siguiente →</button>
+    <button class="btn-entregar" id="btn-entregar" style="display:none" onclick="pedirConfirmar()">Entregar</button>
+  </div>
+</div>
+<div class="card" id="screen-timeout" style="display:none">
+  <h2 style="color:var(--naranja);text-align:center;margin-bottom:10px">⏰ Tiempo agotado</h2>
+  <p style="text-align:center;color:var(--sub);margin-bottom:20px">Se agotó el tiempo. Las preguntas sin responder cuentan como incorrectas.</p>
+  <button class="btn-retry" onclick="finishAndShow()">Ver resultados →</button>
+</div>
+<div class="card" id="screen-results" style="display:none">
+  <h2>📊 Resultados del simulacro</h2>
+  <div class="result-summary"><div class="result-score" id="res-score">—</div><div class="result-label">Reactivos correctos · 24 preguntas</div></div>
+  <div class="cne-block">
+    <div class="cne-title">📊 Índice CENEVAL Estimado</div>
+    <div class="cne-score-row"><span class="cne-score" id="cne-val">—</span><span class="cne-max">/ 1300</span></div>
+    <div class="cne-label" id="cne-lbl"></div>
+    <div class="cne-scale-labels"><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200</span><span>1300</span></div>
+    <div class="cne-track"><div class="cne-fill" id="cne-bar" style="width:0%"></div></div>
+    <div class="cne-ticks"><span class="cne-tick">▲Mín</span><span class="cne-tick" style="margin:0 auto">▲Media(1000)</span><span class="cne-tick">Máx▲</span></div>
+    <div class="cne-note" id="cne-note"></div>
+  </div>
+  <div class="result-bars">
+    <div class="rbar-card" style="background:#27ae60"><div class="rbar-val" id="res-ok">0</div><div class="rbar-lbl">Correctas</div></div>
+    <div class="rbar-card" style="background:var(--naranja)"><div class="rbar-val" id="res-fail">0</div><div class="rbar-lbl">Incorrectas</div></div>
+    <div class="rbar-card" style="background:#95a5a6"><div class="rbar-val" id="res-skip">0</div><div class="rbar-lbl">Sin responder</div></div>
+  </div>
+  <div class="review-section"><h3>Revisión detallada</h3><div id="review-list"></div></div>
+  <button class="btn-retry" onclick="retryExam()">🔄 Intentar de nuevo</button>
+</div>
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3>¿Entregar el simulacro?</h3><p id="modal-msg"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="confirmarEntrega()">Entregar</button>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const BANCO = [
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los componentes de la membrana celular según el modelo del mosaico fluido?",
+"a": "Solo proteínas y carbohidratos en una bicapa rígida.",
+"b": "Bicapa de fosfolípidos con proteínas integrales y periféricas, colesterol y glucolípidos/glucoproteínas.",
+"c": "Una capa de proteínas y otra de lípidos separadas por agua.",
+"correcta": "b",
+"exp": "El modelo del mosaico fluido (Singer y Nicolson, 1972) describe la membrana plasmática como: bicapa de fosfolípidos (cabeza hidrófila hacia exterior, colas hidrófobas al interior), con: proteínas integrales (transmembranales, canales, receptores), proteínas periféricas (asociadas a la superficie), colesterol (regula fluidez) y glucolípidos/glucoproteínas (en cara externa, reconocimiento celular). La membrana es fluida y dinámica, no rígida."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los tipos de transporte a través de la membrana celular?",
+"a": "Solo difusión simple y transporte activo.",
+"b": "Transporte pasivo (difusión simple, facilitada, ósmosis) y transporte activo (primario con ATP, secundario cotransporte), además de transporte vesicular (endocitosis, exocitosis).",
+"c": "Únicamente el transporte activo requiere proteínas de membrana.",
+"correcta": "b",
+"exp": "Transporte pasivo (sin ATP, a favor del gradiente): (1) Difusión simple (moléculas pequeñas no polares: O₂, CO₂). (2) Difusión facilitada (proteínas canales o carriers: glucosa-GLUT, iones). (3) Ósmosis (agua a través de acuaporinas). Transporte activo (contra el gradiente, requiere ATP): primario (bomba Na⁺/K⁺-ATPasa) y secundario (cotransporte). Transporte vesicular: endocitosis (fagocitosis, pinocitosis), exocitosis."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función de los carbohidratos en el organismo?",
+"a": "Forman la estructura de las membranas celulares y actúan como hormonas.",
+"b": "Proveer energía rápida (glucosa = combustible preferido del cerebro), almacenamiento energético (glucógeno), estructura (celulosa, quitina) y reconocimiento celular (glucoproteínas).",
+"c": "Solo actúan como fuente de energía de reserva a largo plazo.",
+"correcta": "b",
+"exp": "Los carbohidratos tienen múltiples funciones: (1) Energética: glucosa = principal combustible celular (4 kcal/g); el cerebro depende casi exclusivamente de glucosa. (2) Reserva: glucógeno en hígado (glucemia) y músculo (glucólisis local). (3) Estructural: celulosa (pared vegetal), quitina (pared fúngica, exoesqueleto de artrópodos). (4) Reconocimiento celular: glucoproteínas y glucolípidos de la membrana (grupos sanguíneos ABO)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las funciones de los lípidos en el organismo?",
+"a": "Son la principal fuente de energía inmediata para todas las células del organismo.",
+"b": "Reserva energética (triglicéridos), componente de membranas (fosfolípidos), precursores de hormonas esteroideas y vitaminas liposolubles, aislamiento térmico.",
+"c": "Solo forman la estructura de la membrana celular.",
+"correcta": "b",
+"exp": "Los lípidos tienen múltiples funciones: (1) Reserva energética: triglicéridos en tejido adiposo (9 kcal/g, más del doble que carbohidratos). (2) Estructural: fosfolípidos y colesterol en membranas celulares. (3) Hormonal: esteroides (cortisol, testosterona, estrógenos, aldosterona) derivan del colesterol. (4) Vitaminas liposolubles (A, D, E, K). (5) Aislamiento térmico e impermeabilización (grasa corporal, cera). (6) Señalización: prostaglandinas, leucotrienos."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función de las proteínas en el organismo?",
+"a": "Son exclusivamente fuente de energía cuando se agotan los carbohidratos.",
+"b": "Tienen funciones estructurales, enzimáticas, de transporte, inmunológicas, hormonales, de contracción muscular y reguladoras.",
+"c": "Solo forman los anticuerpos del sistema inmunológico.",
+"correcta": "b",
+"exp": "Las proteínas son las biomoléculas más versátiles: (1) Estructural: colágeno, queratina, actina, miosina. (2) Enzimática: catalizan todas las reacciones metabólicas. (3) Transporte: hemoglobina (O₂), albúmina (ácidos grasos, fármacos). (4) Inmunológica: anticuerpos (inmunoglobulinas). (5) Hormonal: insulina, GH, glucagón. (6) Contracción: actina y miosina en músculo. (7) Receptores: señalización celular. Cada proteína tiene una función específica determinada por su secuencia de aminoácidos."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las vitaminas liposolubles y en qué se diferencian de las hidrosolubles?",
+"a": "Las vitaminas liposolubles son A, C, D y E; las hidrosolubles son el complejo B.",
+"b": "Las vitaminas liposolubles (A, D, E, K) se absorben con grasas, se almacenan en tejido adiposo y pueden acumularse en exceso; las hidrosolubles (C, complejo B) se excretan por orina y raramente causan toxicidad.",
+"c": "No hay diferencia práctica; todas las vitaminas se absorben de la misma forma.",
+"correcta": "b",
+"exp": "Vitaminas liposolubles (A, D, E, K): se absorben junto con las grasas (necesitan bilis y lipasa pancreática), se almacenan en hígado y tejido adiposo, el exceso puede causar hipervitaminosis (especialmente A y D). Vitaminas hidrosolubles (C y complejo B: B1, B2, B3, B5, B6, B7, B9, B12): se absorben directamente en agua, el exceso se excreta por orina (menor riesgo de toxicidad), se deben consumir regularmente."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función de la vitamina C (ácido ascórbico)?",
+"a": "Es esencial para la síntesis de vitamina D en la piel.",
+"b": "Es cofactor en la síntesis de colágeno, antioxidante, mejora la absorción de hierro no hemo.",
+"c": "Es necesaria para la coagulación sanguínea.",
+"correcta": "b",
+"exp": "La vitamina C (ácido ascórbico) tiene funciones: (1) Cofactor de las prolil y lisil hidroxilasas en la síntesis de colágeno (su deficiencia causa escorbuto: encías sangrantes, heridas que no cicatrizan). (2) Antioxidante: neutraliza radicales libres. (3) Mejora la absorción del hierro no hemo (de origen vegetal) al reducir Fe³⁺ a Fe²⁺. (4) Función inmune. La vitamina K (opción c) es para la coagulación."
+},
+{
+"tipo": "asoc",
+"enunciado": "Relaciona cada vitamina con su deficiencia clínica.\n1. Vitamina A  2. Vitamina D  3. Vitamina B12  4. Vitamina C\n—\na) Escorbuto: hemorragias, encías inflamadas, heridas que no cicatrizan.\nb) Raquitismo (niños) u osteomalacia (adultos): desmineralización ósea.\nc) Anemia megaloblástica y degeneración neurológica (subaguda combinada).\nd) Ceguera nocturna y xeroftalmia (sequedad ocular).",
+"a": "1d - 2b - 3c - 4a",
+"b": "1c - 2a - 3d - 4b",
+"c": "1b - 2d - 3a - 4c",
+"correcta": "a",
+"exp": "Vit. A (1d): retinol; esencial para la visión (rodopsina), piel y mucosas. Vit. D (2b): calciferol; metabolismo del calcio/fósforo; luz solar activa precursor cutáneo. Vit. B12 (3c): cobalamina; síntesis de ADN y mielina; su deficiencia causa anemia macrocítica y neuropatía. Vit. C (4a): ácido ascórbico; síntesis de colágeno."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los grupos farmacológicos más comunes y cuál es su función general?",
+"a": "Todos los fármacos son analgésicos o antibióticos.",
+"b": "Analgésicos (alivian dolor), antibióticos (infecciones bacterianas), antiinflamatorios (inflamación), antihipertensivos (PA), hipoglucemiantes (glucemia), anticoagulantes (coagulación).",
+"c": "Los fármacos solo actúan sobre el sistema nervioso central.",
+"correcta": "b",
+"exp": "Los principales grupos farmacológicos incluyen: Analgésicos (paracetamol, AINES, opioides), Antibióticos (betalactámicos, aminoglucósidos, macrólidos), Antiinflamatorios (AINES, corticosteroides), Antihipertensivos (IECAs, BRA, calcioantagonistas, betabloqueadores), Hipoglucemiantes (insulinas, metformina), Anticoagulantes (warfarina, heparina, rivaroxaban), Antiarrítmicos, Broncodilatadores, Antiulcerosos (IBP). Cada grupo actúa sobre blancos moleculares específicos."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es el gradiente de concentración y cómo determina el transporte de sustancias?",
+"a": "Es la diferencia de temperatura entre dos compartimentos que impulsa el movimiento de moléculas.",
+"b": "Es la diferencia en la concentración de una sustancia entre dos compartimentos; las sustancias se mueven desde donde están más concentradas hacia donde están menos (a favor del gradiente = pasivo) o en sentido contrario (contra el gradiente = activo).",
+"c": "Es la diferencia de pH entre el interior y exterior celular.",
+"correcta": "b",
+"exp": "El gradiente de concentración determina la dirección del transporte: (1) A FAVOR del gradiente (de alta a baja concentración): difusión simple y facilitada, sin energía = transporte pasivo. (2) CONTRA el gradiente (de baja a alta concentración): requiere energía (ATP) = transporte activo (bomba Na⁺/K⁺-ATPasa, cotransportadores). La célula mantiene gradientes iónicos vitales (Na⁺ alto fuera; K⁺ alto dentro) mediante transporte activo."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las diferencias entre solución isotónica, hipotónica e hipertónica?",
+"a": "Las soluciones se clasifican solo por su pH.",
+"b": "Isotónica: igual osmolaridad que el plasma (no hay movimiento neto de agua). Hipotónica: menor osmolaridad que el plasma (el agua entra a la célula → hinchamiento). Hipertónica: mayor osmolaridad que el plasma (el agua sale de la célula → crenación).",
+"c": "Hipotónica e hipertónica son lo mismo; difieren solo en la concentración de sales.",
+"correcta": "b",
+"exp": "El tipo de solución determina el comportamiento celular por ósmosis: Isotónica (~0.9% NaCl = suero fisiológico): igual osmolaridad que células → sin cambio de volumen. Hipotónica (<0.9% NaCl): menor soluto que el plasma → el agua entra a la célula → puede causar lisis (hemólisis en eritrocitos). Hipertónica (>0.9% NaCl): más soluto que el plasma → el agua sale → célula se encoge (crenación en eritrocitos)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función de la bomba sodio-potasio (Na⁺/K⁺-ATPasa)?",
+"a": "Transportar glucosa al interior de la célula en cotransporte con el sodio.",
+"b": "Mantener el gradiente electroquímico de Na⁺ y K⁺: bombea 3 Na⁺ hacia afuera y 2 K⁺ hacia adentro por cada ATP hidrolizado.",
+"c": "Regular el pH intracelular mediante el intercambio de H⁺ y Na⁺.",
+"correcta": "b",
+"exp": "La bomba Na⁺/K⁺-ATPasa es el principal transportador activo de las células animales. Por cada ATP hidrolizado: expulsa 3 Na⁺ y introduce 2 K⁺ (en contra de sus gradientes). Mantiene: Na⁺ alto extracelular (140 mEq/L) y K⁺ alto intracelular (140 mEq/L). El gradiente de Na⁺ generado impulsa el cotransporte de glucosa y aminoácidos (transporte activo secundario). El potencial de membrana en reposo depende de este gradiente."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las fases de la farmacología clínica?",
+"a": "Absorción, prescripción, síntesis y eliminación.",
+"b": "Farmacocinética (lo que el organismo hace con el fármaco: ADME) y farmacodinamia (lo que el fármaco hace en el organismo).",
+"c": "Administración, distribución y excreción únicamente.",
+"correcta": "b",
+"exp": "La farmacología clínica estudia: (1) Farmacocinética (ADME): lo que el organismo hace con el fármaco: Absorción (paso del sitio de administración a la circulación), Distribución (cómo se reparte en los tejidos), Metabolismo (principalmente en hígado; biotransformación), Excreción (principalmente renal). (2) Farmacodinamia: mecanismo de acción del fármaco, relación dosis-respuesta, efectos terapéuticos y adversos."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función del colesterol en las membranas celulares?",
+"a": "Proporciona la principal fuente de energía de la membrana celular.",
+"b": "Regula la fluidez de la membrana: a bajas temperaturas evita la solidificación; a altas temperaturas evita la fluidificación excesiva.",
+"c": "Forma los canales iónicos que permiten el transporte de iones.",
+"correcta": "b",
+"exp": "El colesterol se intercala entre los fosfolípidos de la membrana y actúa como modulador de fluidez: (1) Evita la cristalización a bajas temperaturas (impide el empaquetamiento de las colas de ácidos grasos). (2) Evita la excesiva fluidización a altas temperaturas. El resultado es una membrana con fluidez óptima para las proteínas transmembranales. El colesterol también es precursor de hormonas esteroideas, vitamina D y sales biliares."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las ramas principales de la farmacología?",
+"a": "Solo existe la farmacología clínica y la toxicología.",
+"b": "Farmacología general, farmacología clínica, toxicología, farmacognosia, farmacocinética y farmacodinamia.",
+"c": "La farmacología solo estudia los antibióticos y antivirales.",
+"correcta": "b",
+"exp": "Las ramas de la farmacología incluyen: (1) Farmacología general: principios básicos. (2) Farmacocinética: ADME (absorción, distribución, metabolismo, excreción). (3) Farmacodinamia: mecanismo de acción. (4) Farmacología clínica: uso de fármacos en humanos. (5) Toxicología: efectos tóxicos de sustancias. (6) Farmacognosia: fármacos de origen natural. (7) Farmacogenómica: influencia del genoma en la respuesta a fármacos."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre metabolismo primario y secundario en el metabolismo de fármacos?",
+"a": "Son términos que no se usan en farmacología; solo existe el metabolismo hepático.",
+"b": "El metabolismo de fase I (funcionalización: oxidación, reducción, hidrólisis) transforma el fármaco; el de fase II (conjugación: glucuronidación, sulfatación, acetilación) lo hace más soluble para excretarlo.",
+"c": "El metabolismo primario ocurre en el riñón; el secundario en el hígado.",
+"correcta": "b",
+"exp": "El metabolismo de fármacos ocurre principalmente en el hígado en dos fases: Fase I: reacciones de funcionalización (oxidación, reducción, hidrólisis) catalizadas principalmente por el citocromo P450. Introduce o expone grupos funcionales. El metabolito puede ser activo, inactivo o más tóxico. Fase II: reacciones de conjugación (glucuronidación, sulfatación, acetilación, metilación): añaden grupos polares para aumentar la hidrosolubilidad y facilitar la excreción renal o biliar."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los tipos de transporte activo en la membrana celular?",
+"a": "Difusión simple y difusión facilitada.",
+"b": "Transporte activo primario (bomba ATPasa) y transporte activo secundario (cotransporte con el gradiente de Na⁺).",
+"c": "Endocitosis y exocitosis exclusivamente.",
+"correcta": "b",
+"exp": "El transporte activo requiere energía (ATP) para mover sustancias contra su gradiente: (1) Primario: la ATPasa hidroliza ATP directamente (ej. bomba Na⁺/K⁺, bomba Ca²⁺). (2) Secundario (cotransporte): usa el gradiente electroquímico de Na⁺ creado por la bomba Na⁺/K⁺ para transportar otra sustancia contra su gradiente (ej. cotransporte Na⁺-glucosa en intestino y riñón; Na⁺-aminoácidos). La endocitosis y exocitosis son transporte vesicular."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la acción farmacológica de los antiinflamatorios no esteroideos (AINEs)?",
+"a": "Aumentan la producción de prostaglandinas inhibiendo la enzima fosfolipasa A2.",
+"b": "Inhiben la enzima ciclooxigenasa (COX), reduciendo la síntesis de prostaglandinas, que son mediadores de la inflamación, el dolor y la fiebre.",
+"c": "Bloquean los receptores de histamina reduciendo la respuesta alérgica e inflamatoria.",
+"correcta": "b",
+"exp": "Los AINEs (aspirina, ibuprofeno, diclofenaco, naproxeno) inhiben la enzima ciclooxigenasa (COX-1 y/o COX-2), que cataliza la conversión del ácido araquidónico en prostaglandinas y tromboxanos. Al reducir las prostaglandinas: (1) Efecto antiinflamatorio, (2) Analgésico (las prostaglandinas sensibilizan nociceptores), (3) Antipirético (las prostaglandinas en el hipotálamo elevan la temperatura). Los antihistamínicos (opción c) bloquean receptores H1/H2."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función de la insulina en el metabolismo de los lípidos?",
+"a": "La insulina no tiene efecto sobre el metabolismo de los lípidos.",
+"b": "Promueve la síntesis y almacenamiento de triglicéridos (lipogénesis) e inhibe la lipólisis.",
+"c": "Estimula la lipólisis para liberar ácidos grasos como fuente de energía.",
+"correcta": "b",
+"exp": "La insulina tiene efectos anabólicos sobre el metabolismo lipídico: (1) Activa la lipoprotein lipasa endotelial → captación de ácidos grasos del plasma. (2) Promueve la lipogénesis (síntesis de triglicéridos) en el tejido adiposo. (3) Inhibe la lipasa hormono-sensible → inhibe la lipólisis. En la diabetes descontrolada (déficit de insulina), aumenta la lipólisis y se producen cetoácidos (cetoacidosis)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre vitaminas hidrosolubles y liposolubles en cuanto a toxicidad?",
+"a": "Las vitaminas hidrosolubles son más tóxicas porque se acumulan en el tejido adiposo.",
+"b": "Las vitaminas liposolubles (A, D, E, K) pueden acumularse en tejido adiposo e hígado causando hipervitaminosis; las hidrosolubles se excretan por orina y raramente causan toxicidad por exceso.",
+"c": "Todas las vitaminas son igualmente tóxicas en exceso.",
+"correcta": "b",
+"exp": "Las vitaminas liposolubles (A, D, E, K) se almacenan en tejido adiposo e hígado, por lo que el exceso puede causar toxicidad: Hipervitaminosis A (cefalea, hepatotoxicidad, teratogenicidad). Hipervitaminosis D (hipercalcemia, calcificaciones). Las vitaminas hidrosolubles (C, complejo B) se excretan fácilmente por orina al ser ingeridas en exceso, aunque la vitamina B6 en dosis muy altas puede causar neuropatía periférica."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué es la endocitosis y cuáles son sus tipos?",
+"a": "El proceso de exportación de sustancias desde el interior de la célula al exterior.",
+"b": "El proceso por el cual la célula internaliza sustancias desde el exterior formando vesículas; incluye fagocitosis (partículas sólidas) y pinocitosis (líquidos y solutos).",
+"c": "El transporte pasivo de moléculas pequeñas a través de proteínas canal.",
+"correcta": "b",
+"exp": "La endocitosis es el transporte vesicular hacia el interior celular. Tipos: (1) Fagocitosis: la célula extiende seudópodos para engullir partículas grandes (bacterias, células muertas); exclusiva de fagocitos especializados. (2) Pinocitosis: internalización de líquido extracelular en pequeñas vesículas (todas las células). (3) Endocitosis mediada por receptor (clatrina): internalización específica de moléculas (LDL, insulina). La exocitosis es el proceso inverso."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los principales efectos adversos de los antibióticos betalactámicos?",
+"a": "Hepatotoxicidad grave y alteraciones visuales.",
+"b": "Reacciones de hipersensibilidad (alergia), diarrea, alteraciones de la microbiota intestinal y en casos raros, anafilaxia.",
+"c": "Nefrotoxicidad y ototoxicidad.",
+"correcta": "b",
+"exp": "Los betalactámicos (penicilinas, cefalosporinas) son generalmente seguros, pero sus efectos adversos incluyen: (1) Hipersensibilidad: rash, urticaria y en casos graves anafilaxia (0.01-0.05% de los tratados). (2) Diarrea: alteración de la microbiota intestinal. (3) Colitis pseudomembranosa (por C. difficile) especialmente con ampicilina y amoxicilina-clavulanato. La nefrotoxicidad y ototoxicidad son efectos de los aminoglucósidos (gentamicina, amikacina)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué son las proteínas de alto valor biológico?",
+"a": "Las proteínas que se absorben más rápidamente en el intestino delgado.",
+"b": "Las proteínas que contienen todos los aminoácidos esenciales en proporciones adecuadas para cubrir los requerimientos del organismo (generalmente de origen animal).",
+"c": "Las proteínas con mayor peso molecular y tamaño.",
+"correcta": "b",
+"exp": "Las proteínas de alto valor biológico (AVB) contienen los 9 aminoácidos esenciales (que el organismo no puede sintetizar: histidina, isoleucina, leucina, lisina, metionina, fenilalanina, treonina, triptófano, valina) en cantidades adecuadas. Se encuentran principalmente en alimentos de origen animal: huevo (proteína de referencia, score=100%), leche, carne, pescado. Las proteínas vegetales suelen ser deficientes en algún aminoácido esencial (proteínas incompletas)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los ácidos grasos esenciales y por qué son importantes?",
+"a": "Son los ácidos grasos saturados que el organismo produce en exceso.",
+"b": "Son los ácidos grasos poliinsaturados que el organismo no puede sintetizar (omega-3: ácido alfa-linolénico; omega-6: ácido linoleico) y deben obtenerse de la dieta.",
+"c": "Son los ácidos grasos que forman exclusivamente las membranas mitocondriales.",
+"correcta": "b",
+"exp": "Los ácidos grasos esenciales son: (1) Omega-6: ácido linoleico (AL, 18:2); precursor del ácido araquidónico (prostaglandinas inflamatorias). En aceites vegetales (girasol, maíz). (2) Omega-3: ácido alfa-linolénico (AAL, 18:3); precursor del EPA y DHA (antiinflamatorios, neurológicos). En pescados grasos, nueces, linaza. Son esenciales porque el organismo humano carece de las desaturasas delta-12 y delta-15 necesarias para su síntesis."
+}
+];
+const TIEMPO_MIN = 40;
+const STATE = {qIdx:0,answers:{},timerSec:0,timerID:null};
+const $=id=>document.getElementById(id);
+const show=id=>$(id).style.display='block';
+const hide=id=>$(id).style.display='none';
+function fmtT(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function calcCNE(c,t){if(!t)return 1000;const z=((c/t)*100-50)/16.67;return Math.min(1300,Math.max(700,Math.round(1000+100*z)));}
+function cneColor(c){return c>=1050?'#1e8449':c>=950?'#d4ac0d':'#cc3300';}
+function cneLabel(c){return c>=1100?'Muy por encima de la media':c>=1050?'Por encima de la media':c>=950?'Cerca de la media':c>=900?'Por debajo de la media':'Muy por debajo de la media';}
+function shuffleReactivo(r){
+  if(r._opts)return;
+  const tc=r[r.correcta];
+  let opts=[{l:'a',t:r.a},{l:'b',t:r.b},{l:'c',t:r.c}];
+  if(r.tipo!=='asoc'&&r.tipo!=='comp'){
+    for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  }
+  r._opts=opts; r._answerKey=opts.find(o=>o.t===tc).l;
+}
+function startExam(){
+  STATE.qIdx=0;STATE.answers={};
+  BANCO.forEach(r=>{delete r._opts;delete r._answerKey;shuffleReactivo(r);});
+  hide('screen-home');buildNavGrid();show('screen-exam');startTimer();renderQ();
+}
+function retryExam(){hide('screen-results');startExam();}
+function startTimer(){
+  STATE.timerSec=TIEMPO_MIN*60;renderTimer();
+  STATE.timerID=setInterval(()=>{STATE.timerSec--;renderTimer();
+    if(STATE.timerSec<=0){clearInterval(STATE.timerID);timeOut();}},1000);
+}
+function renderTimer(){
+  const tb=$('timer-box');tb.textContent=fmtT(STATE.timerSec);
+  tb.className='timer-box'+(STATE.timerSec<=60?' danger':STATE.timerSec<=180?' warn':'');
+}
+function timeOut(){hide('screen-exam');show('screen-timeout');}
+function finishAndShow(){hide('screen-timeout');showResults();}
+function buildNavGrid(){
+  const g=$('nav-grid');g.innerHTML='';
+  BANCO.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='nav-btn';b.id='nb-'+i;b.textContent=i+1;b.title=r.tipo;
+    b.onclick=(()=>{const x=i;return()=>goTo(x);})();
+    g.appendChild(b);
+  });
+  updateNav();
+}
+function updateNav(){
+  BANCO.forEach((r,i)=>{
+    const b=$('nb-'+i);if(!b)return;
+    let cls='nav-btn';
+    if(STATE.answers.hasOwnProperty(i))cls+=STATE.answers[i]===r._answerKey?' answered':' wrong-nav';
+    if(i===STATE.qIdx)cls+=' current';
+    b.className=cls;
+  });
+  $('progress-bar').style.width=(Object.keys(STATE.answers).length/BANCO.length*100)+'%';
+}
+function goTo(i){if(i<0||i>=BANCO.length)return;STATE.qIdx=i;renderQ();}
+function renderQ(){
+  const r=BANCO[STATE.qIdx],n=BANCO.length,i=STATE.qIdx;
+  $('q-num').textContent='Pregunta '+(i+1)+' de '+n;
+  $('q-text').textContent=r.enunciado;
+  $('btn-prev').disabled=i===0;
+  $('btn-next-nav').disabled=i===n-1;
+  $('btn-entregar').style.display=i===n-1?'block':'none';
+  const con=$('options');con.innerHTML='';
+  const saved=STATE.answers.hasOwnProperty(i)?STATE.answers[i]:null;
+  const answered=saved!==null,cl=r._answerKey;
+  r._opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';btn.dataset.key=o.l;
+    const sm=r.tipo==='asoc'||r.tipo==='comp';
+    btn.innerHTML='<span class="opt-letter">'+o.l.toUpperCase()+'</span><span style="'+(sm?'font-size:.83rem;line-height:1.6;':'')+'">'+o.t+'</span>';
+    if(answered){
+      btn.disabled=true;
+      if(saved===cl){if(o.l===cl)btn.classList.add('correct');}
+      else{if(o.l===saved)btn.classList.add('wrong');if(o.l===cl)btn.classList.add('correct');}
+    }else{btn.onclick=()=>selectOpt(o.l,btn);}
+    con.appendChild(btn);
+  });
+  const ex=$('explanation');
+  if(answered){
+    const ok=saved===cl;
+    ex.innerHTML=(ok?'✅ ':'❌ ')+(r.exp||'Respuesta correcta: '+cl.toUpperCase());
+    ex.className='explanation show'+(ok?'':' fail');
+  }else{ex.className='explanation';ex.innerHTML='';}
+  updateNav();
+}
+function selectOpt(key,cb){
+  const r=BANCO[STATE.qIdx];STATE.answers[STATE.qIdx]=key;
+  const cl=r._answerKey,ok=key===cl;
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.key===cl)b.classList.add('correct');
+    if(b===cb&&!ok)b.classList.add('wrong');
+  });
+  const ex=$('explanation');
+  ex.innerHTML=(ok?'✅ ':'❌ ')+(r.exp||'Respuesta correcta: '+cl.toUpperCase());
+  ex.className='explanation show'+(ok?'':' fail');
+  updateNav();
+}
+function pedirConfirmar(){
+  const p=BANCO.length-Object.keys(STATE.answers).length;
+  $('modal-msg').innerHTML=p>0?'Tienes <strong>'+p+'</strong> pregunta(s) sin responder. ¿Entregar?':'¿Entregar el simulacro?';
+  $('modal-bg').classList.add('open');
+}
+function cerrarModal(){$('modal-bg').classList.remove('open');}
+function confirmarEntrega(){cerrarModal();clearInterval(STATE.timerID);hide('screen-exam');showResults();}
+function showResults(){
+  let c=0,w=0,sk=0;
+  const porTipo={};
+  BANCO.forEach((r,i)=>{
+    const t=r.tipo||'regular';
+    if(!porTipo[t])porTipo[t]={c:0,t2:0,nom:t};
+    porTipo[t].t2++;
+    if(!STATE.answers.hasOwnProperty(i))sk++;
+    else if(STATE.answers[i]===r._answerKey){c++;porTipo[t].c++;}
+    else w++;
+  });
+  const tot=BANCO.length,pct=Math.round(c/tot*100),cne=calcCNE(c,tot),col=cneColor(cne);
+  $('res-score').textContent=c+'/'+tot+' ('+pct+'%)';
+  $('res-ok').textContent=c;$('res-fail').textContent=w;$('res-skip').textContent=sk;
+  $('cne-val').textContent=cne;$('cne-val').style.color=col;
+  $('cne-lbl').textContent=cneLabel(cne);$('cne-lbl').style.color=col;
+  $('cne-bar').style.width=((cne-700)/600*100)+'%';$('cne-bar').style.background=col;
+  $('cne-note').textContent='Estimado con '+c+' aciertos de '+tot+' ('+pct+'%). Z=(X-50)/16.67, ICNE=1000+100Z.';
+  const rv=$('review-list');rv.innerHTML='';
+  BANCO.forEach((r,i)=>{
+    const g=STATE.answers[i],cl=r._answerKey;
+    const om={};r._opts.forEach(o=>om[o.l]=o.t);
+    let st='skip',bd='Sin responder';
+    if(g){st=g===cl?'ok':'fail';bd=g===cl?'Correcta':'Incorrecta';}
+    rv.innerHTML+='<div class="rev-item"><div class="rev-header">'
+      +'<span class="rev-badge '+st+'">'+bd+'</span>'
+      +'<span class="rev-num">P.'+(i+1)+'</span></div>'
+      +'<div class="rev-q" style="white-space:pre-line;">'+r.enunciado+'</div>'
+      +(g?'<div class="rev-ans">Tu resp: '+g.toUpperCase()+') '+(om[g]||'')+'</div>':'')
+      +(g!==cl?'<div class="rev-ans ok-ans">✓ Correcta: '+cl.toUpperCase()+') '+(om[cl]||'')+'</div>':'')
+      +(r.exp?'<div class="rev-exp">💡 '+r.exp+'</div>':'')
+      +'</div>';
+  });
+  show('screen-results');
+}
+
+</script>
+</body>
+</html>
